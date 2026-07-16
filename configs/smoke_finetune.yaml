@@ -1,0 +1,44 @@
+experiment:
+  name: smoke_finetune
+  purpose: Verify target-CSA then OMNR finetuning with two generated pairs.
+
+runtime:
+  seed: 2022
+  use_cuda: false
+
+model:
+  kind: repnr
+  in_channels: 4
+  out_channels: 4
+  channels: 2
+  branch_num: 5
+
+data:
+  data_root: artifacts/synthetic/two_pair
+  pair_file: artifacts/synthetic/two_pair.txt
+  crop_size: 32
+  clip_zero: false
+
+train:
+  pretrained: artifacts/checkpoints/smoke_pretrain.pkl
+  align_iterations: 1
+  aux_iterations: 1
+  align_learning_rate: 1.0e-4
+  aux_learning_rate: 1.0e-5
+  log_every: 1
+
+output:
+  checkpoint: artifacts/checkpoints/smoke_finetune.pkl
+  log: artifacts/logs/smoke_finetune.jsonl
+  preview: ../07_结果图/smoke_finetune.png
+
+evaluation:
+  checkpoint: artifacts/checkpoints/smoke_finetune.pkl
+  metrics: artifacts/logs/smoke_metrics.json
+  preview: ../07_结果图/smoke_test.png
+
+deploy:
+  checkpoint: artifacts/checkpoints/smoke_finetune.pkl
+  output: artifacts/checkpoints/smoke_deployed_unet.pkl
+  verify_size: 32
+  tolerance: 1.0e-5

@@ -1,0 +1,32 @@
+experiment:
+  name: official_ptrqc_e1_csa
+  purpose: E1 CSA experiment with the official ELD ptrqc virtual-camera noise process.
+runtime: {seed: 2022, use_cuda: true}
+model: {kind: csa, in_channels: 4, out_channels: 4, channels: 16, branch_num: 5}
+data:
+  clean_dir: ../04_数据集/SID/Sony_train_long_patches
+  noise_checkpoint: ../02_官方代码/LED_official/pretrained/noise_g/VirtualNoisyPairGenerator_ELD_ptrqc_5VirtualCameras.pth
+  data_root: ../04_数据集/SID/Sony
+  pair_file: ../04_数据集/SID/txt/fewshot_2x.txt
+  crop_size: 256
+  clip_zero: false
+train:
+  iterations: 2000
+  crop_size: 256
+  learning_rate: 1.0e-4
+  noise_model: official_ptrqc
+  ratio_range: [100, 300]
+  pretrained: artifacts/checkpoints/official_e1_pretrain.pkl
+  align_iterations: 1000
+  aux_iterations: 0
+  align_learning_rate: 1.0e-4
+  log_every: 20
+output:
+  checkpoint: artifacts/checkpoints/official_e1_finetune.pkl
+  log: artifacts/logs/official_e1.jsonl
+  pretrain_checkpoint: artifacts/checkpoints/official_e1_pretrain.pkl
+  pretrain_log: artifacts/logs/official_e1_pretrain.jsonl
+  pretrain_preview: ../07_结果图/official_e1_pretrain.png
+  finetune_checkpoint: artifacts/checkpoints/official_e1_finetune.pkl
+  finetune_log: artifacts/logs/official_e1_finetune.jsonl
+  finetune_preview: ../07_结果图/official_e1_finetune.png

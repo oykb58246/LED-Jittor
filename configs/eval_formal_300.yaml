@@ -1,0 +1,25 @@
+experiment:
+  name: led_formal_eval_300
+  purpose: Independent evaluation on the official SID Sony 300x validation split.
+
+runtime:
+  seed: 2022
+  use_cuda: true
+
+model:
+  kind: repnr
+  in_channels: 4
+  out_channels: 4
+  channels: 16
+  branch_num: 5
+
+data:
+  data_root: ../04_数据集/SID/Sony
+  pair_file: ../04_数据集/SID/txt/valid_300.txt
+  crop_size:
+  clip_zero: false
+
+evaluation:
+  checkpoint: artifacts/checkpoints/led_finetune_two_pair.pkl
+  metrics: artifacts/logs/led_formal_300_metrics.json
+  preview: ../07_结果图/led_formal_300_test.png

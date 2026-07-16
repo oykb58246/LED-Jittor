@@ -1,0 +1,28 @@
+experiment:
+  name: led_pretrain_small
+  purpose: Reduced five-virtual-camera pretraining; not the paper's 257600-iteration run.
+
+runtime:
+  seed: 2022
+  use_cuda: true
+
+model:
+  kind: repnr
+  in_channels: 4
+  out_channels: 4
+  channels: 16
+  branch_num: 5
+
+data:
+  clean_dir: ../04_数据集/SID/Sony_train_long_patches
+
+train:
+  iterations: 2000
+  crop_size: 256
+  learning_rate: 1.0e-4
+  log_every: 20
+
+output:
+  checkpoint: artifacts/checkpoints/led_pretrain_small.pkl
+  log: artifacts/logs/led_pretrain_small.jsonl
+  preview: ../07_结果图/led_pretrain_small.png

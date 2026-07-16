@@ -1,0 +1,6 @@
+{
+  "count": 35,
+  "psnr": 35.97543091892423,
+  "ssim": 0.9151721565087988,
+  "checkpoint": "artifacts/paper_long/checkpoints/e2_finetune.pkl"
+}

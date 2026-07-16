@@ -1,0 +1,28 @@
+experiment:
+  name: smoke_pretrain
+  purpose: Verify the five-branch pretraining pipeline on generated RAW caches.
+
+runtime:
+  seed: 2022
+  use_cuda: false
+
+model:
+  kind: repnr
+  in_channels: 4
+  out_channels: 4
+  channels: 2
+  branch_num: 5
+
+data:
+  clean_dir: artifacts/synthetic/clean
+
+train:
+  iterations: 2
+  crop_size: 32
+  learning_rate: 1.0e-4
+  log_every: 1
+
+output:
+  checkpoint: artifacts/checkpoints/smoke_pretrain.pkl
+  log: artifacts/logs/smoke_pretrain.jsonl
+  preview: ../07_结果图/smoke_pretrain.png

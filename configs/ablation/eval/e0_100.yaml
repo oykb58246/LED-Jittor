@@ -1,0 +1,14 @@
+experiment:
+  name: e0_eval_100
+  purpose: Evaluate the U-Net baseline on the official SID Sony 100x split.
+runtime: {seed: 2022, use_cuda: true}
+model: {kind: unet, in_channels: 4, out_channels: 4, channels: 16}
+data:
+  data_root: ../04_数据集/SID/Sony
+  pair_file: ../04_数据集/SID/txt/valid_100.txt
+  crop_size:
+  clip_zero: false
+evaluation:
+  checkpoint: artifacts/checkpoints/e0_finetune.pkl
+  metrics: artifacts/logs/e0_100_metrics.json
+  preview: ../07_结果图/e0_100_test.png

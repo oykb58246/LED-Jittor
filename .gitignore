@@ -1,0 +1,56 @@
+# AI / agent workflow
+.superpowers/
+.claude/
+.grok/
+.cursor/
+.codex/
+.agents/
+AGENTS.md
+Claude.md
+**/.grok/**
+**/sessions/**
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Data and large training products (not for git)
+*.ARW
+*.arw
+*.pkl
+*.tar
+*.tar.gz
+*.zip
+artifacts/checkpoints/
+artifacts/paper_long/
+artifacts/training_states/
+**/SID/
+04_数据集/
+09_AutoDL上传包/
+02_官方代码/
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local publish staging
+_publish/

@@ -1,0 +1,5 @@
+runtime: {seed: 2022, use_cuda: true}
+model: {kind: unet, in_channels: 4, out_channels: 4, channels: 32}
+data: {data_root: ../04_数据集/SID/Sony, pair_file: ../04_数据集/SID/txt/valid_100.txt, crop_size: null, clip_zero: false}
+evaluation: {checkpoint: artifacts/paper_long/checkpoints/e0_finetune.pkl, metrics: artifacts/paper_long/logs/e0_100_metrics.json, preview: ../07_结果图/paper_long_e0_100.png}
+

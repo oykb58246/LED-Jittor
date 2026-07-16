@@ -1,0 +1,22 @@
+experiment:
+  name: autodl_cloud_smoke
+  purpose: Verify the rented GPU, official noise, 32-channel model, and 512 packed crop.
+runtime: {seed: 2022, use_cuda: true}
+model: {kind: repnr, in_channels: 4, out_channels: 4, channels: 32, branch_num: 5}
+data:
+  clean_dir: ../04_数据集/SID/Sony_train_long_patches_full
+  noise_checkpoint: ../02_官方代码/LED_official/pretrained/noise_g/VirtualNoisyPairGenerator_ELD_ptrqc_5VirtualCameras.pth
+train:
+  iterations: 10
+  crop_size: 512
+  learning_rate: 1.0e-4
+  noise_model: official_ptrqc
+  ratio_range: [100, 300]
+  save_every: 5
+  log_every: 1
+output:
+  checkpoint: artifacts/paper_long/cloud_smoke/checkpoint.pkl
+  log: artifacts/paper_long/cloud_smoke/train.jsonl
+  pretrain_state: artifacts/paper_long/cloud_smoke/latest.pkl
+  preview: ../07_结果图/autodl_cloud_smoke.png
+
