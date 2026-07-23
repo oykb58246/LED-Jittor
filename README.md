@@ -65,7 +65,7 @@ CUDA 12.2（本地）或 CUDA 11.8（AutoDL）
 code / configs / scripts / tests   # Jittor 复现主代码
 results/metrics / results/figures # 论文尺度评估结果
 docs/                             # 实验记录与官方对照
-slides/                           # 完整版 PPT（PDF + LaTeX 源）
+slides/                           # 提交版 PPT（30 页 PDF）与逐页演讲稿
 ``` 
 
 安装依赖：
@@ -171,3 +171,79 @@ E2 训练态 RepNR 已融合为普通 U-Net：
 ## 致谢与引用
 
 本项目基于 LED 论文和官方代码进行学习型复现。使用本项目时请优先引用原论文与官方仓库。
+
+
+## 与官方 PyTorch 对齐证据（结构 + 工程 + 性能）
+
+本项目不是直接运行官方仓库，而是用 Jittor 按官方行为重写。对齐证据如下。
+
+### 1. 结构与流程对照
+
+| 模块 | 官方 PyTorch 要点 | Jittor 文件 | 对齐方式 |
+| --- | --- | --- | --- |
+| RAW 处理 | RGGB packing、黑白电平归一化 | `data/raw_process.py` | 通道顺序与电平公式一致 |
+| 数据集 | ratio 放大、同步 crop/增强 | `data/dataset.py` | 配对与增强参数一致 |
+| U-Net | 4 通道、四层下采样 | `models/unet.py` | 拓扑一致 |
+| RepNR | CSA + 共享卷积 + OMNR | `models/repnr.py` | 5+1 分支、零初始化 OMNR |
+| 预训练 | 五虚拟相机、L1、LR 衰减 | `train_pretrain.py` | 257600 步与三段 LR |
+| 微调 | CSA 1000 + OMNR 500 | `train_finetune.py` | 两阶段冻结策略一致 |
+| 部署 | 多分支融合 | `deploy.py` | 数值等价性校验 |
+
+更细对照见 `docs/官方代码对照.md`（本地路径：`03_Jittor复现/官方代码对照.md`）。
+
+### 2. 实验 Log（论文尺度）
+
+| 项目 | 记录 |
+| --- | --- |
+| E0 预训练 | `257600/257600`，loss `0.3478 → 0.0037486`，RTX 4060 Laptop ≈ 12h54m |
+| 共享 RepNR 预训练 | `257600/257600`，最终 loss `0.0037746`，RTX 4090 ≈ 13h06m |
+| 微调 | E0/E1 各 1000 步；E2：CSA 1000 + OMNR 500 |
+| 验证 | 100x/250x/300x 共 93 张，9 组 metrics JSON |
+| 消融加权 | E0 `37.8173/0.9214`，E1 `38.0266/0.9290`，E2 `38.1869/0.9310` |
+| 部署 | checkpoint `59.46MB → 31.04MB`；512 输入 max abs err `5.75e-5` |
+| 单元测试 | 14 文件 / 52 passed |
+
+日志路径示例：
+
+```text
+artifacts/paper_long/logs/e0_pretrain.jsonl
+artifacts/paper_long/logs/repnr_shared_pretrain.jsonl
+artifacts/paper_long/logs/e2_finetune.jsonl
+artifacts/paper_long/logs/e*_***_metrics.json
+```
+
+### 3. 性能 Log
+
+| 阶段 | 设备 | 规模 | 耗时 / 结果 |
+| --- | --- | --- | --- |
+| 论文尺度预训练（E0） | RTX 4060 Laptop 8GB | 257600 steps, ch=32, 512 | ≈ 12h54m |
+| 论文尺度预训练（RepNR） | AutoDL RTX 4090 | 257600 steps, ch=32, 512 | ≈ 13h06m |
+| 部署融合 | 本地 GPU | 512×512 随机输入 | max abs err `5.75e-5` |
+| 测试回归 | WSL2 | full suite | 52 passed |
+
+说明：受计算资源限制，本项目以 **结构/流程对齐 + 同设置消融趋势** 为主；未宣称与官方 PyTorch 全部 benchmark 数值逐项一致。若需更强对齐，可在相同配置下加载官方权重做同验证集评估。
+
+### 4. 训练 / 测试命令（演示）
+
+```powershell
+.\scripts
+un_wsl.ps1 python scripts/check_env.py
+.\scripts
+un_wsl.ps1 pytest -q
+.\scripts
+un_wsl.ps1 python train_pretrain.py --config configs/paper_long/e0_unet.yaml
+.\scripts
+un_wsl.ps1 python train_finetune.py --config configs/paper_long/e2_repnr.yaml
+.\scripts
+un_wsl.ps1 python test.py --config configs/paper_long/eval/e2_300.yaml
+.\scripts
+un_wsl.ps1 python deploy.py --config configs/paper_long/e2_repnr.yaml
+```
+
+### 5. PPT 提交版
+
+- 页数：30 页
+- 体积：约 1.4 MB（≤ 50 MB）
+- 文件：`slides/LED_Jittor复现报告.pdf`（同 `卢彬-培育期.pdf`）
+- 讲稿：`slides/LED_Jittor复现_逐页演讲稿.md`
+
