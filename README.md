@@ -65,7 +65,6 @@ CUDA 12.2（本地）或 CUDA 11.8（AutoDL）
 code / configs / scripts / tests   # Jittor 复现主代码
 results/metrics / results/figures # 论文尺度评估结果
 docs/                             # 实验记录与官方对照
-slides/                           # 提交版 PPT（30 页 PDF）与逐页演讲稿
 ``` 
 
 安装依赖：
@@ -245,5 +244,4 @@ un_wsl.ps1 python deploy.py --config configs/paper_long/e2_repnr.yaml
 - 页数：30 页
 - 体积：约 1.4 MB（≤ 50 MB）
 - 文件：`slides/LED_Jittor复现报告.pdf`（同 `卢彬-培育期.pdf`）
-- 讲稿：`slides/LED_Jittor复现_逐页演讲稿.md`
 
